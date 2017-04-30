@@ -72,6 +72,17 @@ These instructions make the following assumptions:
 	> create database items;
 	> quit;
 	```
+    
+    Note: if starting mysqld fails, it's probably because you're using a low memory server. To fix this:
+
+	```
+    sudo vim /etc/my.cnf 
+
+	// Add this line anywhere
+	innodb_buffer_pool_size = 1M
+    ```
+
+
 
 1. Install Passenger:
 
