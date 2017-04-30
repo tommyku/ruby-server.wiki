@@ -1,9 +1,11 @@
 These instructions make the following assumptions:
-- You've just finished using the AWS web console to launch an EC2 server with a 64 bit version of Amazon Linux AMI.
+- You've just finished using the AWS web console to launch an EC2 server with a 64 bit version of Amazon Linux AMI with **at least 1GB of memory**.
 
 - You've configured your security groups to allow for incoming SSH connections from your local IP.
 
 - You've configured a domain name (or subdomain) to point to your server's IP address.
+
+Note: you can skip most of these steps by using our public AMI. See this guide for more details: [Deploying a Standard File server on AWS with a pre configured image](https://github.com/standardfile/ruby-server/wiki/Deploying-a-Standard-File-server-on-AWS-with-a-pre-configured-image)
 
 ### Getting started
 
@@ -64,21 +66,6 @@ These instructions make the following assumptions:
 	sudo yum install mysql-devel
 	sudo chkconfig mysqld on
 	```
-    
-    - Note: if starting mysqld fails, it's probably because you're using a low memory server. To fix this:
-
-      ```
-      sudo vim /etc/my.cnf 
-
-      // Add this line anywhere
-      innodb_buffer_pool_size = 1M
-      ```
-      Then repeat the installation:
-
-      ```
-      sudo yum remove mysql56-server
-      sudo yum install mysql56-server
-      ```
 
     Create a database:
 
@@ -123,7 +110,7 @@ These instructions make the following assumptions:
 1. Set up HTTPS/SSL for your server (free using LetsEncrypt) (required if using the secure client on https://app.standardnotes.org):
 
 	```
-    sudo chown ec2-user opt
+    sudo chown ec2-user /opt
 	cd /opt
 	git clone https://github.com/letsencrypt/letsencrypt
 	cd letsencrypt
@@ -170,7 +157,6 @@ These instructions make the following assumptions:
 1. Setup project:
 	```
 	bundle install
-	rails db:migrate
 	rails assets:precompile
 	```
 
@@ -194,6 +180,12 @@ These instructions make the following assumptions:
 
 	SALT_PSEUDO_NONCE=use "bundle exec rake secret"
 	```
+    
+1. Setup database:
+
+  ```
+  rails db:migrate
+  ```
 	
 1. Start Nginx:
 	
