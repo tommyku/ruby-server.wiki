@@ -6,7 +6,7 @@ You should also have a domain or subdomain you'll be using for the server.
 # Launching the instance
 1. In the EC2 console, under "Images", select the "AMIs" menu item. 
 
-2. In the search bar, change the dropdown to search in "Public images". Then type "AMI ID : ami-4badcd5d" and hit enter.
+2. In the search bar, change the dropdown to search in "Public images". Then type `AMI ID : ami-4badcd5d` and hit enter.
 
 3. You should see the Standard File AMI result in the list. Select the checkbox to the left of it, and press the blue "Launch" button on top.
 
@@ -20,11 +20,13 @@ You should also have a domain or subdomain you'll be using for the server.
 	
 6. Make sure to download your private key at the end.
 
+# Setting up your domain
+1. In the EC2 console, choose "Instances", and click on the instance you just launched. Copy its "IPv4 Public IP".
+
+2. Use this IP in your DNS settings for your domain. That is, create an A record in your domain settings that points to that IP address. These instructions differ depending on the host you're using.
+
 # Configuring the server
-
-1. In the EC2 console, choose "Instances", and click on the instance you just launched. Copy its "IPv4 Public IP". You'll use this to SSH into the server.
-
-1. SSH into the server:
+1. SSH into the server using the IP address you retrieved above:
 
 		ssh -i /path/to/key.pem ec2-user@ipaddress
 		
@@ -51,7 +53,7 @@ You should also have a domain or subdomain you'll be using for the server.
 		# ssl_certificate /etc/letsencrypt/live/domain.com/fullchain.pem;
 		# ssl_certificate_key /etc/letsencrypt/live/domain.com/privkey.pem;
 	
-	Change domain.com with your domain.
+	**Change domain.com with your domain.**
 	
 1. Start nginx:
 
