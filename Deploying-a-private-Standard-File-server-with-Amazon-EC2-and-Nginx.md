@@ -84,7 +84,7 @@ These instructions make the following assumptions:
 
     ```
     mysql -u root -p
-    > create database items;
+    > create database standard_file;
     > quit;
     ```
     
@@ -123,6 +123,7 @@ These instructions make the following assumptions:
 1. Set up HTTPS/SSL for your server (free using LetsEncrypt) (required if using the secure client on https://app.standardnotes.org):
 
 	```
+    sudo chown ec2-user opt
 	cd /opt
 	git clone https://github.com/letsencrypt/letsencrypt
 	cd letsencrypt
@@ -153,7 +154,7 @@ These instructions make the following assumptions:
 	    server_name domain.com;
 	    passenger_enabled on;
 	    passenger_app_env production;
-	    root /home/ec2-user/standard-file/public;
+	    root /home/ec2-user/ruby-server/public;
 	  }
 	```
 
@@ -187,11 +188,11 @@ These instructions make the following assumptions:
 	
 	DB_HOST=localhost
 	DB_PORT=3306
-	DB_DATABASE=items
+	DB_DATABASE=standard_file
 	DB_USERNAME=root
 	DB_PASSWORD=
 
-	SALT_PSEUDO_NONCE=41ff3804086046cdce2836909535c648
+	SALT_PSEUDO_NONCE=use "bundle exec rake secret"
 	```
 	
 1. Start Nginx:
@@ -200,9 +201,11 @@ These instructions make the following assumptions:
 	sudo /opt/nginx/sbin/nginx
 	```
 
-	Tip: you will need to restart Nginx whenever you make changes to your environment variables or the Nginx configuration. To do so:
-	1. Stop Nginx (if it's running): `sudo kill $(cat /opt/nginx/logs/nginx.pid)`
-	2. Start Nginx: `sudo /opt/nginx/sbin/nginx`
+	Tip: you will need to restart Nginx whenever you make changes to your environment variables or the Nginx configuration:
+    
+    ```
+    sudo /opt/nginx/sbin/nginx -s reload
+    ```
 
 1. You're done!
 
