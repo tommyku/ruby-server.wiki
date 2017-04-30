@@ -65,28 +65,28 @@ These instructions make the following assumptions:
 	sudo chkconfig mysqld on
 	```
     
-    Note: if starting mysqld fails, it's probably because you're using a low memory server. To fix this:
+    - Note: if starting mysqld fails, it's probably because you're using a low memory server. To fix this:
 
-	```
-    sudo vim /etc/my.cnf 
+      ```
+      sudo vim /etc/my.cnf 
 
-	// Add this line anywhere
-	innodb_buffer_pool_size = 1M
-    ```
-    Then repeat the installation:
-    
-    ```
-    sudo yum remove mysql56-server
-    sudo yum install mysql56-server
-    ```
-    
-	Create a database:
+      // Add this line anywhere
+      innodb_buffer_pool_size = 1M
+      ```
+      Then repeat the installation:
 
-	```
-	mysql -u root -p
-	> create database items;
-	> quit;
-	```
+      ```
+      sudo yum remove mysql56-server
+      sudo yum install mysql56-server
+      ```
+
+    Create a database:
+
+    ```
+    mysql -u root -p
+    > create database items;
+    > quit;
+    ```
     
 
 1. Install Passenger:
