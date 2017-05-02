@@ -1,1 +1,1 @@
-[Hosting your own Standard File server](https://github.com/standardfile/ruby-server/wiki/Deploying-a-private-Standard-File-server-with-Amazon-EC2-and-Nginx)
+Choose a page from the menu on the right.
