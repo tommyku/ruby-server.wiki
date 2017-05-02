@@ -29,5 +29,6 @@
 	heroku run rake db:migrate --app name_of_app
 	```
 	
-And that's it! You're up and running with a free Standard File server that you can use in [Standard Notes](https://standardnotes.org). Note that you should understand the limitations of Heroku's free tier. In particular, your instance will sleep after 30 minutes of idleness, and may take several seconds to start up again on subsequent requests.
+And that's it! You're up and running with a free Standard File server that you can use in [Standard Notes](https://standardnotes.org). 
 
+Note that you should understand the limitations of Heroku's free tier. In particular, your instance will sleep after 30 minutes of idleness, and may take several seconds to start up again on subsequent requests.
