@@ -37,11 +37,12 @@ These instructions make the following assumptions:
    $ cd ruby-server
    ```
 
-5. Create .env.{web|db}.production files in the project's root directory. Add environment variables (see Environment variables for full listing):
+5. Create .env.{app|db}.production files in the project's root directory. Add environment variables (see Environment variables for full listing):
 
    ``` bash
-   $ cp .env.web.producion.template .env.web.production
-   $ vim .env.web.production
+   $ cd $PROJECT_ROOT/docker/environments/
+   $ cp .env.app.producion.template .env.app.production
+   $ vim .env.app.production
    ```
 
    Insert:
@@ -61,6 +62,7 @@ These instructions make the following assumptions:
    ```
 
    ``` bash
+   $ cd $PROJECT_ROOT/docker/environments/
    $ cp .env.db.producion.template .env.db.production
    $ vim .env.db.production
    ```
